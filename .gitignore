@@ -1,0 +1,7 @@
+/target
+CLAUDE.md
+/docs 
+.DS_Store 
+#/resources
+.trae/
+resources/test_models/

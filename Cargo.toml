@@ -1,0 +1,100 @@
+[package]
+name = "funasr-ort-rust"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "FunASR ONNX Runtime implementation in Rust"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yourusername/funasr-ort-rust"
+keywords = ["speech", "recognition", "asr", "onnx", "ai"]
+categories = ["multimedia::audio", "science"]
+
+[lib]
+name = "funasr_ort_rust"
+path = "src/lib.rs"
+
+[[bin]]
+name = "funasr"
+path = "src/main.rs"
+
+[dependencies]
+# Core dependencies
+ort = { version = "2.0.0-rc.4", features = ["cuda", "tensorrt", "ndarray"] }
+ndarray = "0.16"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+futures = "0.3"
+async-trait = "0.1"
+
+# Utilities
+lazy_static = "1.4"
+rand = "0.8"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Audio processing
+rodio = "0.17"
+wav = "1.0"
+cpal = "0.15"
+symphonia = { version = "0.5", features = ["mp3", "pcm", "isomp4", "alac", "vorbis", "flac", "aac", "ogg"] }
+rubato = "0.14"
+# 使用更简单的音频处理库
+lewton = "0.10"  # OGG Vorbis解码
+minimp3 = "0.5"  # MP3解码
+
+# Math computation
+rustfft = "6.1"
+num-complex = "0.4"
+
+# Utilities
+regex = "1.0"
+once_cell = "1.0"
+num_cpus = "1.0"
+uuid = { version = "1.0", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Performance
+parking_lot = "0.12"
+dashmap = "5.0"
+crossbeam = "0.8"
+rayon = "1.7"      # 并行处理
+
+# Command line interface (optional)
+clap = { version = "4.0", features = ["derive"], optional = true }
+
+[dev-dependencies]
+tempfile = "3.0"
+criterion = "0.5"
+
+[[example]]
+name = "basic_usage"
+path = "examples/basic_usage.rs"
+
+[features]
+default = ["cli"]
+cli = ["clap"]
+cuda = ["ort/cuda"]
+tensorrt = ["ort/tensorrt"]
+openvino = ["ort/openvino"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.bench]
+opt-level = 3
+debug = true
+
+# [[bench]]
+# name = "inference"
+# harness = false
